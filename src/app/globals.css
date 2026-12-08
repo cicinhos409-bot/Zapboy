@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/*
+  Zapboy — tokens
+  paper   #EEF2EE  fundo frio, cor de papel de parede de conversa
+  ink     #12302D  texto e blocos escuros, verde-petróleo
+  bubble  #D6F5CE  balão de mensagem enviada
+  tick    #2B8FD6  azul do "lido", o único acento forte
+  marker  #FFE066  marca-texto, usado em poucos pontos
+*/
+
+@theme {
+  --color-paper: #eef2ee;
+  --color-paper-deep: #e1e8e2;
+  --color-ink: #12302d;
+  --color-ink-soft: #3d5a56;
+  --color-bubble: #d6f5ce;
+  --color-tick: #2b8fd6;
+  --color-tick-deep: #1d6fae;
+  --color-marker: #ffe066;
+  --color-line: #c9d4cc;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tick);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+/* ---------- Demonstração da conversa no topo ---------- */
+
+.chat-wall {
+  background-color: #e4ece5;
+  background-image: radial-gradient(rgba(18, 48, 45, 0.07) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.bubble-out {
+  position: relative;
+  background: var(--color-bubble);
+  border-radius: 14px 4px 14px 14px;
+}
+
+.bubble-in {
+  position: relative;
+  background: #ffffff;
+  border-radius: 4px 14px 14px 14px;
+}
+
+/* Os vistos passam de cinza (enviado) para dois cinzas (entregue) e para azul (lido). */
+.tick-second {
+  opacity: 0;
+  animation: tick-show 0.25s ease-out 1.4s forwards;
+}
+.ticks {
+  color: #8a9a95;
+  animation: tick-read 0.35s ease-out 2.6s forwards;
+}
+.reply {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: reply-in 0.4s ease-out 3.6s forwards;
+}
+.typing {
+  opacity: 0;
+  animation: typing 1s ease-in-out 2.8s forwards;
+}
+.status-step {
+  color: var(--color-ink-soft);
+}
+.status-step[data-step="2"] { animation: step-on 0.2s ease-out 1.4s forwards; }
+.status-step[data-step="3"] { animation: step-on 0.2s ease-out 2.6s forwards; }
+.status-step[data-step="4"] { animation: step-on 0.2s ease-out 3.6s forwards; }
+.status-step[data-step="2"],
+.status-step[data-step="3"],
+.status-step[data-step="4"] {
+  opacity: 0.35;
+}
+
+@keyframes tick-show { to { opacity: 1; } }
+@keyframes tick-read { to { color: var(--color-tick); } }
+@keyframes reply-in { to { opacity: 1; transform: none; } }
+@keyframes typing {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes step-on { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tick-second,
+  .reply,
+  .status-step[data-step] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .ticks { animation: none; color: var(--color-tick); }
+  .typing { display: none; }
+}
+
+/* ---------- Perguntas ---------- */
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details .faq-sign {
+  transition: transform 0.2s ease;
+}
+details[open] .faq-sign {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  details .faq-sign { transition: none; }
+}
